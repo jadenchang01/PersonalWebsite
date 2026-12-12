@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { assetPath } from "@/lib/utils"
 
 export function About() {
   return (
@@ -12,7 +13,7 @@ export function About() {
         <div className="shrink-0">
           <div className="relative w-32 h-32 md:w-48 md:h-48 overflow-hidden rounded-md border border-border bg-card">
             <Image
-              src="/PersonalWebsite/Images/Halla.JPG"
+              src={assetPath("/Images/Halla.JPG")}
               alt="Jaden Chang"
               fill
               className="object-cover"
@@ -23,17 +24,14 @@ export function About() {
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <h3 className="text-xl font-semibold text-foreground">Hello, I&apos;m Jaden!</h3>
           <p>
-            I am an interdisciplinary learner drawn to the points of intersection where ideas converge. I&apos;ve always been fascinated by the patterns that emerge when seemingly unrelated domains connect, and this curiosity naturally led me toward data science: a field built on uncovering structures, insights, and connections from a vast pool of data.
+            I like finding connections between different fields. That curiosity drew me to data science, where I combine statistics and software to uncover patterns and valuable insights from a vast pool of data.
           </p>
         </div>
       </div>
 
       <div className="space-y-4 text-muted-foreground leading-relaxed flex flex-col">
         <p>
-          In hopes of better describing who I am beyond the rigid framework of resumes and CVs, this website illustrates the intersections that define my journey: where app development merges with strategic thinking; where quantitative modeling meets image analysis; and where professional rigor on campus connects to relaxed hiking off campus.
-        </p>
-        <p>
-          With the basic idea of this website in mind, I invite you to explore my website, which I hope will reveal a clearer portrait of who I am.
+          I built this site to share the parts of my story that rarely fit on a rigid framework of résumé or CV. Here you will find the questions that sparked my projects, how one interest led me to another, and a glimpse of who I am off campus and out on the trail.
         </p>
       </div>
 
@@ -42,7 +40,7 @@ export function About() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <SkillCategory
             title="Programming"
-            skills={["Python", "C", "SQL", "R"]}
+            skills={["Python", "C", "R", "SML", "SQL"]}
           />
           <SkillCategory
             title="Web Development"

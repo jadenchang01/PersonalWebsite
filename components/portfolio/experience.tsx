@@ -3,6 +3,14 @@ import Link from "next/link"
 
 const experiences = [
   {
+    period: "May 2027 — August 2027",
+    title: "Analyst Intern",
+    company: "Capital One",
+    companyUrl: "https://www.capitalone.com/",
+    description: "(Summer 2027)",
+    technologies: ["Data Scinece", "Business Analytics", "Financial Product Development"],
+  },
+  {
     period: "May 2026 — August 2026",
     title: "Software Engineer Intern",
     company: "Graphenix Development Inc.",
@@ -63,15 +71,18 @@ const experiences = [
 export function Experience() {
   return (
     <section id="experience" className="py-24 scroll-mt-24">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-8 flex items-center gap-4 lg:hidden">
-        <span className="h-px w-8 bg-muted-foreground" />
-        Experience
+      <h2 className="text-3xl font-semibold tracking-tight text-foreground mb-8">
+        EXPERIENCE
       </h2>
 
-      <div className="space-y-12">
-        <h3 className="text-xl font-semibold text-foreground">Work Experience</h3>
+      <div>
         {experiences.map((exp, index) => (
-          <ExperienceCard key={index} {...exp} />
+          <ExperienceCard
+            key={index}
+            {...exp}
+            isFirst={index === 0}
+            isLast={index === experiences.length - 1}
+          />
         ))}
       </div>
     </section>
@@ -85,6 +96,8 @@ function ExperienceCard({
   companyUrl,
   description,
   technologies,
+  isFirst,
+  isLast,
 }: {
   period: string
   title: string
@@ -92,40 +105,55 @@ function ExperienceCard({
   companyUrl: string
   description: string
   technologies: string[]
+  isFirst: boolean
+  isLast: boolean
 }) {
   return (
-    <div className="group relative grid md:grid-cols-[140px_1fr] gap-4 p-4 -mx-4 rounded-lg hover:bg-card/50 transition-colors">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-1">
-        {period}
-      </p>
-      <div className="space-y-3">
-        <h3 className="font-medium leading-tight">
-          {companyUrl !== "#" ? (
-            <Link
-              href={companyUrl}
-              target="_blank"
-              className="inline-flex items-baseline gap-1 text-foreground group-hover:text-primary transition-colors"
-            >
-              {title} · {company}
-              <ArrowUpRight className="h-3.5 w-3.5 inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          ) : (
-            <span className="text-foreground">
-              {title} · {company}
-            </span>
-          )}
-        </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
-        <ul className="flex flex-wrap gap-2 pt-2">
-          {technologies.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
+    <div className="group relative flex gap-4 sm:gap-6 pb-8 last:pb-0">
+      {/* Vertical timeline rail */}
+      <div className="relative w-4 shrink-0" aria-hidden="true">
+        {!isFirst && (
+          <span className="absolute left-1/2 -translate-x-1/2 top-0 h-7 w-px bg-border" />
+        )}
+        {!isLast && (
+          <span className="absolute left-1/2 -translate-x-1/2 top-7 bottom-0 w-px bg-border" />
+        )}
+        <span className="absolute left-1/2 -translate-x-1/2 top-7 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background transition-transform group-hover:scale-125" />
+      </div>
+
+      <div className="flex-1 grid md:grid-cols-[210px_1fr] gap-2 md:gap-6 p-4 rounded-lg hover:bg-card/50 transition-colors">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground pt-1">
+          {period}
+        </p>
+        <div className="space-y-3">
+          <h3 className="font-medium leading-tight">
+            {companyUrl !== "#" ? (
+              <Link
+                href={companyUrl}
+                target="_blank"
+                className="inline-flex items-baseline gap-1 text-foreground group-hover:text-primary transition-colors"
+              >
+                {title} · {company}
+                <ArrowUpRight className="h-3.5 w-3.5 inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            ) : (
+              <span className="text-foreground">
+                {title} · {company}
+              </span>
+            )}
+          </h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+          <ul className="flex flex-wrap gap-2 pt-2">
+            {technologies.map((tech) => (
+              <li
+                key={tech}
+                className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   )

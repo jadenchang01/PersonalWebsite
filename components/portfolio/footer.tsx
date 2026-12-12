@@ -39,7 +39,7 @@ export function Footer() {
       </div>
 
       <p className="pt-8 text-xs text-muted-foreground/60 border-t border-border mt-4 w-full text-center sm:text-left">
-        © {new Date().getFullYear()} Jaden Chang. Redesigned with Next.js and Tailwind CSS.
+        © {new Date().getFullYear()} Jaden Chang
       </p>
     </footer>
   )

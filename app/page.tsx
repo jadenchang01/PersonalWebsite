@@ -9,21 +9,24 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
-        <div className="lg:flex lg:justify-between lg:gap-4">
-          {/* Left column - sticky header on desktop */}
+        {/* Top section: sticky left Hero while scrolling through About & Skills */}
+        <div className="lg:flex lg:justify-between lg:gap-12">
           <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
             <Hero />
           </header>
 
-          {/* Right column - scrollable content */}
-          <main className="lg:w-1/2 lg:py-24">
+          <div className="lg:w-1/2 lg:pt-24">
             <About />
-            <Experience />
-            <Projects />
-            <Interests />
-            <Footer />
-          </main>
+          </div>
         </div>
+
+        {/* Lower sections: Hero scrolls up once reaching Projects */}
+        <main className="pb-24">
+          <Projects />
+          <Experience />
+          <Interests />
+          <Footer />
+        </main>
       </div>
 
       {/* Background gradient effect */}

@@ -24,8 +24,8 @@ export function Hero() {
 
       <nav className="mt-16 space-y-4" aria-label="In-page navigation">
         <NavLink href="#about">About</NavLink>
-        <NavLink href="#experience">Experience</NavLink>
         <NavLink href="#projects">Projects</NavLink>
+        <NavLink href="#experience">Experience</NavLink>
         <NavLink href="#interests">Interests</NavLink>
       </nav>
 

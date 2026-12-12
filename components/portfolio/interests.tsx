@@ -37,9 +37,8 @@ const interests = [
 export function Interests() {
   return (
     <section id="interests" className="py-24 scroll-mt-24">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-8 flex items-center gap-4 lg:hidden">
-        <span className="h-px w-8 bg-muted-foreground" />
-        Personal Record
+      <h2 className="text-3xl font-semibold tracking-tight text-foreground mb-8">
+        PERSONAL INTERESTS
       </h2>
 
       <div className="space-y-4 text-muted-foreground leading-relaxed mb-12">
